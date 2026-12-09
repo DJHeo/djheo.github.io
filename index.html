@@ -266,14 +266,14 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
 
   <div class="year"><div class="y">2021–23</div>
     <ul class="tl">
-      <li><i class="dot k-r"></i><span class="m">2021.09 – 2023.02</span><span class="en">Undergraduate research assistant, Prof. Jin-Ho Chung’s lab <span class="dur">(18 months)</span></span><span class="ko">정진호 교수 연구실 학부연구생 <span class="dur">(18개월)</span></span></li>
+      <li><i class="dot k-r"></i><span class="m">2021.09 – 2023.02</span><span class="en">Undergraduate research assistant, Prof. Jin-Ho Chung’s lab <span class="dur">(1 year, 6 months)</span></span><span class="ko">정진호 교수 연구실 학부연구생 <span class="dur">(1년 6개월)</span></span></li>
       <li><i class="dot k-a"></i><span class="m">2022.07–12</span><span class="en">Founding member and president of the AI academic club ‘DeepInt’</span><span class="ko">AI 학술 동아리 DeepInt 창립 멤버 · 회장</span></li>
     </ul>
   </div>
   <div class="year"><div class="y">2025</div>
     <ul class="tl">
       <li><i class="dot k-a"></i><span class="m">01–12</span><span class="en">President of the AI academic club ‘DeepInt’</span><span class="ko">AI 학술 동아리 DeepInt 회장</span></li>
-      <li><i class="dot k-r"></i><span class="m">03</span><span class="en">Joined the Data Intelligence of AI Lab (Prof. Daehan Ahn) as an undergraduate research assistant <span class="dur" data-s="2025-03">(22 months so far)</span></span><span class="ko">안대한 교수 연구실 학부연구생 시작 <span class="dur" data-s="2025-03">(22개월째)</span></span></li>
+      <li><i class="dot k-r"></i><span class="m">03</span><span class="en">Joined the Data Intelligence of AI Lab (Prof. Daehan Ahn) as an undergraduate research assistant <span class="dur" data-s="2025-03">(1 year, 10 months)</span></span><span class="ko">안대한 교수 연구실 학부연구생 시작 <span class="dur" data-s="2025-03">(1년 10개월)</span></span></li>
       <li><i class="dot k-p"></i><span class="m">05</span><span class="en">KIICE Spring Conference paper on welding defect classification (third author)</span><span class="ko">한국정보통신학회 춘계학술대회 용접 결함 분류 논문 (제3저자)</span></li>
       <li><i class="dot k-s"></i><span class="m">09–10</span><span class="en">GNN fundamentals seminars: GNN overview, GraphSAGE</span><span class="ko">GNN 기초 세미나: GNN 개요 · GraphSAGE</span></li>
       <li><i class="dot k-a"></i><span class="m">10</span><span class="en">Started teaching Python and data analysis at UCA Supercomputing Academy</span><span class="ko">UCA슈퍼컴퓨팅학원 Python · 데이터 분석 강의 시작</span></li>
@@ -428,7 +428,10 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
     var now=new Date(), NOW=now.getFullYear()*12+now.getMonth();
     [].forEach.call(document.querySelectorAll('.dur[data-s]'),function(el){
       var a=el.getAttribute('data-s').split('-'), n=NOW-((+a[0])*12+(+a[1]-1))+1; if(!(n>0)) return;
-      el.textContent=el.closest('.ko')?'('+n+'개월째)':'('+n+' months so far)';
+      var y=Math.floor(n/12), m=n%12;
+      el.textContent=el.closest('.ko')
+        ? '('+[y?y+'년':'', m?m+'개월':''].filter(Boolean).join(' ')+')'
+        : '('+[y?y+(y>1?' years':' year'):'', m?m+(m>1?' months':' month'):''].filter(Boolean).join(', ')+')';
     });
   })();
 })();
