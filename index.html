@@ -104,6 +104,28 @@ html[data-lang="ko"] h2{letter-spacing:.08em}
 .tl li{position:relative;padding:3px 0 5px;font-size:14.5px}
 .tl li .dot{position:absolute;left:-24px;top:9px}
 .tl .m{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px;font-size:13.5px}
+/* 학부연구생 기간 막대 */
+.ra{--yrs:6;margin:0 0 26px;padding:14px 16px 8px;border:1px solid var(--line);border-radius:12px}
+.ra-h{margin:0 0 10px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.ra-t{font-weight:500;letter-spacing:0}
+.ra-row,.ra-ax{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center}
+.ra-row{margin:0 0 8px}
+.ra-l{font-size:14px;color:var(--ink);font-weight:600;line-height:1.35}
+.ra-l small{display:block;font-size:12px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.ra-tr{position:relative;height:26px;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100% / var(--yrs)) 100%;border-right:1px solid var(--line)}
+.ra-bar{position:absolute;top:7px;height:12px;border-radius:6px;background:var(--ink)}
+.ra-bar.on{background:linear-gradient(to right,var(--ink) 75%,var(--lane2))}
+.ra-bar.on::after{content:"";position:absolute;right:-4px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(217,83,43,.18)}
+.ra-n{position:absolute;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ra-ax .ra-tr{height:auto;background:none;border:0;display:flex}
+.ra-ax .ra-tr span{flex:1;text-align:center;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:680px){
+  .ra{padding:12px 12px 6px}
+  .ra-row{grid-template-columns:1fr;gap:4px;margin-bottom:12px}
+  .ra-ax{grid-template-columns:1fr}
+  .ra-ax > span:first-child{display:none}
+  .ra-n{font-size:12px}
+}
 
 /* 연구 · 논문 (썸네일 + 글) */
 .item{display:grid;grid-template-columns:220px 1fr;gap:26px;padding:20px 0;border-top:1px solid var(--line)}
@@ -261,6 +283,20 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
     <span><i class="dot k-p"></i><span class="en">Paper</span><span class="ko">논문</span></span>
     <span><i class="dot k-s"></i><span class="en">Seminar</span><span class="ko">세미나</span></span>
     <span><i class="dot k-a"></i><span class="en">Activity · Teaching</span><span class="ko">활동 · 교육</span></span>
+  </div>
+
+  <!-- 학부연구생 기간: 막대 길이 · 개월 수는 스크립트가 오늘 날짜로 다시 계산 (아래 값은 2026.12 기준) -->
+  <div class="ra">
+    <p class="ra-h"><span class="en">Undergraduate research assistant</span><span class="ko">학부연구생 기간</span><span class="ra-t"><span class="en"> · 40 months in total so far</span><span class="ko"> · 합계 3년 4개월째</span></span></p>
+    <div class="ra-row" data-s="2021-09" data-e="2023-02">
+      <span class="ra-l"><span class="en">Prof. Jin-Ho Chung’s lab</span><span class="ko">정진호 교수 연구실</span><small><span class="en">Sep. 2021 – Feb. 2023</span><span class="ko">2021.09 – 2023.02</span></small></span>
+      <div class="ra-tr"><div class="ra-bar" style="left:11.111%;width:25%"></div><span class="ra-n" style="left:calc(36.111% + 8px)"><span class="en">18 months</span><span class="ko">1년 6개월</span></span></div>
+    </div>
+    <div class="ra-row" data-s="2025-03" data-e="now">
+      <span class="ra-l"><span class="en">Data Intelligence of AI Lab</span><span class="ko">안대한 교수 연구실</span><small><span class="en">Mar. 2025 – present</span><span class="ko">2025.03 – 현재</span></small></span>
+      <div class="ra-tr"><div class="ra-bar on" style="left:69.444%;width:30.556%"></div><span class="ra-n l" style="right:calc(30.556% + 8px)"><span class="en">22 months so far</span><span class="ko">1년 10개월째</span></span></div>
+    </div>
+    <div class="ra-ax"><span></span><div class="ra-tr"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
   </div>
 
   <div class="year"><div class="y">2021–23</div>
@@ -422,6 +458,29 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   }
   items.forEach(function(i){ i.addEventListener('mouseenter',function(){focus(i.getAttribute('data-c'));}); i.addEventListener('mouseleave',function(){focus(null);}); });
   cls.forEach(function(g){ g.addEventListener('mouseenter',function(){focus(g.getAttribute('data-c'));}); g.addEventListener('mouseleave',function(){focus(null);}); });
+  /* 학부연구생 기간: 오늘 날짜로 막대 길이 · 개월 수 계산 */
+  (function(){
+    var box=document.querySelector('.ra'); if(!box) return;
+    var rows=[].slice.call(box.querySelectorAll('.ra-row[data-s]')), now=new Date(), NOW=now.getFullYear()*12+now.getMonth();
+    function idx(t){ if(t==='now') return NOW; var a=t.split('-'); return (+a[0])*12+(+a[1]-1); }
+    var y0=2021, y1=Math.max(2027, now.getFullYear()+1), A=y0*12, span=(y1-y0)*12;
+    box.style.setProperty('--yrs', y1-y0);
+    var tot=0, anyLive=false;
+    function kofmt(n){ var yy=Math.floor(n/12), mm=n%12; return [yy?yy+'년':'', mm?mm+'개월':''].filter(Boolean).join(' '); }
+    rows.forEach(function(r){
+      var s=idx(r.getAttribute('data-s')), e=idx(r.getAttribute('data-e'))+1, n=e-s, live=r.getAttribute('data-e')==='now';
+      tot+=n; if(live) anyLive=true;
+      var L=(s-A)/span*100, Wd=n/span*100, bar=r.querySelector('.ra-bar'), lab=r.querySelector('.ra-n');
+      bar.style.left=L+'%'; bar.style.width=Wd+'%';
+      if(lab.classList.contains('l')) lab.style.right='calc('+(100-L)+'% + 8px)'; else lab.style.left='calc('+(L+Wd)+'% + 8px)';
+      lab.querySelector('.ko').textContent=kofmt(n)+(live?'째':''); lab.querySelector('.en').textContent=n+' months'+(live?' so far':'');
+    });
+    var t=box.querySelector('.ra-t');
+    if(t){ t.querySelector('.ko').textContent=' · 합계 '+kofmt(tot)+(anyLive?'째':''); t.querySelector('.en').textContent=' · '+tot+' months in total'+(anyLive?' so far':''); }
+    var ax=box.querySelector('.ra-ax .ra-tr'), h='';
+    for(var y=y0;y<y1;y++) h+='<span>'+y+'</span>';
+    ax.innerHTML=h;
+  })();
 })();
 </script>
 </body>
