@@ -837,43 +837,41 @@ figure{margin:0}
   </header>
 
   <div class="eyebrow">Lab Seminars · 2025.09 – 2026.12</div>
-  <h1 class="t">읽고 발표한 논문의 계보</h1>
-  <p class="lead">안대한 교수 연구실 세미나에서 GNN 기초 논문과 GNN 기반 다변량 시계열 이상 탐지 논문을 분석해 발표했습니다. 논문을 출판 연도 순으로 놓고, 앞 논문의 구조를 이어받은 관계를 화살표로 이었습니다.</p>
+  <h1 class="t">발표한 논문들이 이어진 흐름</h1>
+  <p class="lead">안대한 교수 연구실 세미나에서 GNN 기초 논문과 GNN 기반 다변량 시계열 이상 탐지 논문을 분석해 발표했습니다. 발표한 순서대로 위에서 아래로 놓고, 앞 논문의 구조를 이어받은 관계를 화살표로 이었습니다.</p>
 
   <figure>
-    <svg class="sem" viewBox="0 0 680 535" role="img" aria-label="발표한 논문의 출판 연도별 계보 그래프" style="width:100%;height:auto;display:block">
+    <svg class="sem" viewBox="0 0 680 380" role="img" aria-label="발표한 달 순서로 놓은 논문과, 앞 논문의 구조를 이어받은 관계" style="width:100%;height:auto;display:block">
       <defs><marker id="ah4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
       <g>
-      <line class="grid" x1="40" y1="30" x2="680" y2="30"/><text class="yr" x="0" y="33.5">2017</text>
-      <line class="grid" x1="40" y1="90" x2="680" y2="90"/><text class="yr" x="0" y="93.5">2018</text>
-      <line class="grid" x1="40" y1="150" x2="680" y2="150"/><text class="yr" x="0" y="153.5">2019</text>
-      <line class="grid" x1="40" y1="210" x2="680" y2="210"/><text class="yr" x="0" y="213.5">2020</text>
-      <line class="grid" x1="40" y1="270" x2="680" y2="270"/><text class="yr" x="0" y="273.5">2021</text>
-      <line class="grid" x1="40" y1="330" x2="680" y2="330"/><text class="yr" x="0" y="333.5">2022</text>
-      <line class="grid" x1="40" y1="390" x2="680" y2="390"/><text class="yr" x="0" y="393.5">2023</text>
-      <line class="grid" x1="40" y1="450" x2="680" y2="450"/><text class="yr" x="0" y="453.5">2024</text>
-      <line class="grid" x1="40" y1="510" x2="680" y2="510"/><text class="yr" x="0" y="513.5">2025</text>
+      <line class="grid" x1="58" y1="30" x2="680" y2="30"/><text class="yr" x="0" y="33.5">2025.10</text>
+      <line class="grid" x1="58" y1="112" x2="680" y2="112"/><text class="yr" x="0" y="115.5">2026.04</text>
+      <line class="grid" x1="58" y1="172" x2="680" y2="172"/><text class="yr" x="0" y="175.5">2026.05</text>
+      <line class="grid" x1="58" y1="232" x2="680" y2="232"/><text class="yr" x="0" y="235.5">2026.06</text>
+      <line class="grid" x1="58" y1="292" x2="680" y2="292"/><text class="yr" x="0" y="295.5">2026.07</text>
+      <line class="grid" x1="58" y1="352" x2="680" y2="352"/><text class="yr" x="0" y="355.5">2026.08</text>
+      <text class="yr" x="17" y="76" text-anchor="middle">⋮</text>
       </g>
-      <path class="ed" data-from="GAT" data-to="GDN" d="M256 96 C 330 110, 400 170, 400 261" marker-end="url(#ah4)"/>
-      <path class="ed" data-from="GAT" data-to="MST-GAT" d="M250 97 V381" marker-end="url(#ah4)"/>
-      <path class="ed" data-from="GAT" data-to="TopoGDN" d="M256 97 C 300 225, 400 375, 425 442" marker-end="url(#ah4)"/>
-      <path class="ed" data-from="GDN" data-to="TopoGDN" d="M401 277 C 405 340, 425 390, 429 441" marker-end="url(#ah4)"/>
-      <path class="ed" data-from="GDN" data-to="MST-GAT" d="M396 277 C 370 315, 300 372, 258.5 386.9" marker-end="url(#ah4)"/>
-      <path class="ed" data-from="GDN" data-to="FuSAGNet" d="M405 275 C 440 325, 500 340, 536 332" marker-end="url(#ah4)"/>
-      <g class="pn" data-id="GraphSAGE"><circle class="hitc" cx="70" cy="30" r="13"/><circle class="o" cx="70" cy="30" r="6"/><text class="tt" x="84" y="29">GraphSAGE</text><text class="sb" x="84" y="43">NeurIPS 2017 · 2025.10</text></g>
-      <g class="pn" data-id="GAT"><circle class="hitc" cx="250" cy="90" r="13"/><circle class="o" cx="250" cy="90" r="6"/><text class="tt" x="236" y="89" text-anchor="end">GAT</text><text class="sb" x="236" y="103" text-anchor="end">ICLR 2018 · 2026.04</text></g>
-      <g class="pn" data-id="GDN"><circle class="hitc" cx="400" cy="270" r="13"/><circle class="f" cx="400" cy="270" r="6"/><text class="tt" x="414" y="264">GDN</text><text class="sb" x="414" y="278">AAAI 2021 · 2026.06</text></g>
-      <g class="pn" data-id="FuSAGNet"><circle class="hitc" cx="545" cy="330" r="13"/><circle class="f" cx="545" cy="330" r="6"/><text class="tt" x="559" y="329">FuSAGNet</text><text class="sb" x="559" y="343">KDD 2022 · 2026.08</text></g>
-      <g class="pn" data-id="MST-GAT"><circle class="hitc" cx="250" cy="390" r="13"/><circle class="f" cx="250" cy="390" r="6"/><text class="tt" x="236" y="389" text-anchor="end">MST-GAT</text><text class="sb" x="236" y="403" text-anchor="end">Information Fusion 2023 · 2026.07</text></g>
-      <g class="pn" data-id="MDGAD"><circle class="hitc" cx="70" cy="450" r="13"/><circle class="f" cx="70" cy="450" r="6"/><text class="tt" x="84" y="449">MDGAD</text><text class="sb" x="84" y="463">AAAI 2024 (Student Abstract) · 2026.05</text></g>
-      <g class="pn" data-id="TopoGDN"><circle class="hitc" cx="430" cy="450" r="13"/><circle class="f" cx="430" cy="450" r="6"/><text class="tt" x="444" y="449">TopoGDN</text><text class="sb" x="444" y="463">CIKM 2024 · 2026.08</text></g>
-      <g class="pn" data-id="Graph-MoE"><circle class="hitc" cx="250" cy="510" r="13"/><circle class="f" cx="250" cy="510" r="6"/><text class="tt" x="264" y="509">Graph-MoE</text><text class="sb" x="264" y="523">AAAI 2025 · 2026.07</text></g>
+      <path class="ed" data-from="GAT" data-to="GDN" d="M286.2 117.0 L423.0 226.4" marker-end="url(#ah4)"/>
+      <path class="ed" data-from="GAT" data-to="MST-GAT" d="M280.0 120.0 L280.0 283.0" marker-end="url(#ah4)"/>
+      <path class="ed" data-from="GAT" data-to="TopoGDN" d="M284.2 118.8 L425.2 344.4" marker-end="url(#ah4)"/>
+      <path class="ed" data-from="GDN" data-to="TopoGDN" d="M430.0 240.0 L430.0 343.0" marker-end="url(#ah4)"/>
+      <path class="ed" data-from="GDN" data-to="FuSAGNet" d="M436.2 237.0 L573.0 346.4" marker-end="url(#ah4)"/>
+      <path class="ed" data-from="GDN" data-to="MST-GAT" d="M422.6 235.0 L288.4 288.7" marker-end="url(#ah4)"/>
+      <g class="pn" data-id="GraphSAGE"><circle class="hitc" cx="110" cy="30" r="13"/><circle class="o" cx="110" cy="30" r="6"/><text class="tt" x="124" y="29">GraphSAGE</text><text class="sb" x="124" y="43">NeurIPS 2017</text></g>
+      <g class="pn" data-id="GAT"><circle class="hitc" cx="280" cy="112" r="13"/><circle class="o" cx="280" cy="112" r="6"/><text class="tt" x="266" y="111" text-anchor="end">GAT</text><text class="sb" x="266" y="125" text-anchor="end">ICLR 2018</text></g>
+      <g class="pn" data-id="MDGAD"><circle class="hitc" cx="580" cy="172" r="13"/><circle class="f" cx="580" cy="172" r="6"/><text class="tt" x="566" y="171" text-anchor="end">MDGAD</text><text class="sb" x="566" y="185" text-anchor="end">AAAI 2024 (Student Abstract)</text></g>
+      <g class="pn" data-id="GDN"><circle class="hitc" cx="430" cy="232" r="13"/><circle class="f" cx="430" cy="232" r="6"/><text class="tt" x="444" y="231">GDN</text><text class="sb" x="444" y="245">AAAI 2021</text></g>
+      <g class="pn" data-id="MST-GAT"><circle class="hitc" cx="280" cy="292" r="13"/><circle class="f" cx="280" cy="292" r="6"/><text class="tt" x="266" y="291" text-anchor="end">MST-GAT</text><text class="sb" x="266" y="305" text-anchor="end">Information Fusion 2023</text></g>
+      <g class="pn" data-id="Graph-MoE"><circle class="hitc" cx="580" cy="292" r="13"/><circle class="f" cx="580" cy="292" r="6"/><text class="tt" x="594" y="291">Graph-MoE</text><text class="sb" x="594" y="305">AAAI 2025</text></g>
+      <g class="pn" data-id="TopoGDN"><circle class="hitc" cx="430" cy="352" r="13"/><circle class="f" cx="430" cy="352" r="6"/><text class="tt" x="444" y="351">TopoGDN</text><text class="sb" x="444" y="365">CIKM 2024</text></g>
+      <g class="pn" data-id="FuSAGNet"><circle class="hitc" cx="580" cy="352" r="13"/><circle class="f" cx="580" cy="352" r="6"/><text class="tt" x="594" y="351">FuSAGNet</text><text class="sb" x="594" y="365">KDD 2022</text></g>
       </svg>
     <div class="legend">
       <span><i class="lo"></i>GNN 기초</span>
       <span><i class="lf"></i>GNN 기반 다변량 시계열 이상 탐지</span>
       <span><i class="la"></i>앞 논문의 구조를 이어받아 확장</span>
-      <span>노드 아래 = 학회 연도 · 발표한 달</span>
+      <span>세로축 = 발표한 달 · 노드 아래 = 학회</span>
     </div>
     <p class="ix ix-hint sem-info">노드에 마우스를 올리거나 누르면, 한 줄 요약과 이어진 논문이 보입니다.</p>
   </figure>
