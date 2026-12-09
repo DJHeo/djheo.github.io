@@ -365,34 +365,30 @@ figure{margin:0}
 }
 @media print{.ig-card{display:none!important}}
 
-/* 5쪽: 논문 순서 정리 (12-09) */
+/* 5쪽: 논문 순서 정리 · 항목 행 (12-09) */
+#p5 .ref{margin-bottom:3.2mm}
+.pap h2.s{margin:3.1mm 0 1.7mm}
+.pap + h2.s{margin-top:3.2mm}
 .pap .nw{white-space:nowrap}
-#p5 .ref{margin-bottom:4mm}
-.pap + h2.s{margin-top:4.6mm}
-.pap .pp b{color:var(--ink);font-weight:600}
-.pap h2.s{margin:3.6mm 0 1.8mm}
-.pap h2.s:first-child{margin-top:0}
-.pap .pp{margin:0 0 2.4mm;font-size:8.8pt;line-height:1.66;color:var(--soft-text)}
-.pap .q{margin:0;font-size:10pt}
-.pap .pap-fig{max-width:122mm;margin:-1mm auto 1.2mm}
-.pap .work{gap:2.6mm 8mm}
-.pap .work h3{font-size:8.8pt;margin-bottom:.6mm}
-.pap .work p{font-size:8.4pt;line-height:1.6}
-.pap .work i,.pap .pp i,.pap .fd i,.pap .rt i{font-family:"Times New Roman",serif;font-size:1.12em}
-.res{display:grid;grid-template-columns:84mm 1fr;gap:7mm;align-items:start}
+.pap .pap-fig{max-width:106mm;margin:0 auto 1.4mm}
+.pap i{font-family:"Times New Roman",serif;font-size:1.12em}
+.kv{display:grid;grid-template-columns:27mm 1fr;column-gap:4mm;row-gap:.7mm;margin:0;font-size:8.6pt;line-height:1.55}
+.kv dt{color:var(--ink);font-weight:700;font-size:8.2pt}
+.kv dd{margin:0;color:var(--soft-text)}
+.kv dd b{color:var(--ink);font-weight:600}
+.kv .src{color:var(--muted);font-size:7.1pt;margin-left:1.6mm;white-space:nowrap}
+.kv-s{grid-template-columns:12mm 1fr;column-gap:3mm}
+.kv-f{margin-top:2.2mm}
+.res{display:grid;grid-template-columns:1fr 82mm;gap:6mm;align-items:start}
 .rt{width:100%;border-collapse:collapse;font-size:8.3pt;font-variant-numeric:tabular-nums}
-.rt th{font-size:7.2pt;letter-spacing:.08em;color:var(--muted);font-weight:600;text-align:right;padding:0 0 1.2mm;border-bottom:.5pt solid var(--line-strong)}
+.rt th{font-size:7.2pt;letter-spacing:.08em;color:var(--muted);font-weight:600;text-align:right;padding:0 0 1.1mm;border-bottom:.5pt solid var(--line-strong)}
 .rt th:first-child,.rt td:first-child{text-align:left}
-.rt td{text-align:right;padding:1.2mm 0;border-bottom:.5pt solid var(--line);color:var(--soft-text);white-space:nowrap}
-.rt td:first-child{white-space:normal;padding-right:3mm}
+.rt td{text-align:right;padding:.9mm 0;border-bottom:.5pt solid var(--line);color:var(--soft-text);white-space:nowrap}
+.rt td:first-child{white-space:normal;padding-right:2mm}
 .rt tr.hl td{color:var(--ink);font-weight:700}
 .rt tr.ex td{color:var(--muted)}
-.rt .dl{display:inline-block;margin-left:1.4mm;font-size:7pt;color:var(--accent);font-weight:700}
-.rt-n{margin:1.4mm 0 0;font-size:7pt;color:var(--muted)}
-.fd{list-style:none;margin:0;padding:0}
-.fd li{font-size:8.3pt;line-height:1.58;color:var(--soft-text);margin:0 0 1.3mm}
-.fd li:last-child{margin-bottom:0}
-.fd b{color:var(--ink);margin-right:1mm}
+.rt .dl{display:inline-block;margin-left:1mm;margin-right:1.6mm;font-size:7pt;color:var(--accent);font-weight:700}
+.rt-n{margin:1.2mm 0 0;font-size:7pt;color:var(--muted)}
 
 /* 사이트: 홈으로 (화면 전용) */
 @media screen{.home-link{position:fixed;top:14px;left:16px;z-index:11;font-size:12px;color:var(--ink);background:#fff;
@@ -729,13 +725,17 @@ figure{margin:0}
 
   <div class="pap">
   <h2 class="s">1. 문제 <span class="sub">Introduction</span></h2>
-  <p class="pp">LSTM-Autoencoder(LSTM-AE)는 시계열을 압축 · 복원하며 시간 의존성을 학습해 이상 탐지 · 특징 추출에 주로 쓰이지만, 복원을 목표로 학습되어 미래 값 예측에는 한계가 있습니다. 이 논문은 <b>복원 능력을 유지하면서 다음 값을 직접 예측하는 구조</b>를 제안합니다.</p>
+  <dl class="kv">
+    <dt>배경</dt><dd>LSTM-AE는 시계열을 압축 · 복원하며 시간 의존성을 학습해, 이상 탐지 · 특징 추출에 주로 쓰임</dd>
+    <dt>한계</dt><dd>복원을 목표로 학습되어, 미래 값을 직접 예측하는 데에는 맞지 않음</dd>
+    <dt>제안</dt><dd><b>복원 능력은 유지하면서 다음 값을 직접 예측</b>하도록, LSTM-AE에 Feed-Forward Prediction Head를 더함</dd>
+  </dl>
 
   <h2 class="s">2. 제안 방법 <span class="sub">Proposed Method · LSTM-AE + FFN</span></h2>
   <div class="ix ar-chips"><span class="sb-l">경로 보기</span><button type="button" data-k="rec">복원 경로</button><button type="button" data-k="pred">예측 경로</button><button type="button" data-k="skip">직접 경로</button></div>
   <p class="ix ix-hint ar-info">버튼에 마우스를 올리면 그 경로만 남겨 보여 줍니다.</p>
   <figure class="pap-fig">
-    <svg class="ar-fig" viewBox="0 0 680 250" role="img" aria-label="LSTM-Autoencoder와 예측 헤드 구조" style="width:100%;height:auto;display:block">
+    <svg class="ar-fig" viewBox="2 14 660 222" role="img" aria-label="LSTM-Autoencoder와 예측 헤드 구조" style="width:100%;height:auto;display:block">
       <defs>
         <marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker>
         <marker id="ah3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-acc" d="M0,0 L8,4 L0,8 z"/></marker>
@@ -782,11 +782,21 @@ figure{margin:0}
         <text class="lt" x="634" y="210">L<tspan font-size="9" dy="3">pred</tspan></text></g>
     </svg>
   </figure>
-  <p class="pp">Encoder는 마지막 hidden state를 latent vector <i>z</i>로 투영하고, Decoder는 <i>z</i>를 매 시점 반복 입력해 입력을 복원합니다(<i>L</i><sub>recon</sub>). 더한 <b>Feed-Forward Prediction Head</b>는 긴 흐름의 요약 <i>z</i>와 최근 변화를 담은 마지막 시점 입력 <i>x</i><sub><i>T</i></sub>를 이어 붙여 2층 FC로 다음 값을 회귀하고(<i>L</i><sub>pred</sub>), 두 손실을 <i>L</i> = <i>L</i><sub>pred</sub> + α · <i>L</i><sub>recon</sub>으로 함께 학습합니다.</p>
+  <dl class="kv">
+    <dt>Encoder</dt><dd>입력 window(부하 6종 × 96 시점)를 LSTM으로 읽고, 마지막 hidden state를 latent vector <i>z</i>로 투영</dd>
+    <dt>Decoder</dt><dd><i>z</i>를 매 시점 반복 입력해 입력을 복원 → <i>L</i><sub>recon</sub></dd>
+    <dt>Prediction Head</dt><dd><i>z</i>(긴 흐름의 요약)와 <i>x</i><sub><i>T</i></sub>(마지막 시점 입력, 최근 변화)를 이어 붙여 2층 FC로 다음 값 회귀 → <i>L</i><sub>pred</sub></dd>
+    <dt>학습 목표</dt><dd><i>L</i> = <i>L</i><sub>pred</sub> + α · <i>L</i><sub>recon</sub> — α가 크면 복원, 작으면 예측에 무게</dd>
+  </dl>
 
   <h2 class="s">3. 실험 <span class="sub">Experiments · ETTm1</span></h2>
-  <p class="pp">ETTm1(15분 간격 전기 변압기 데이터)에서 부하 6종의 24시간(96 시점) window로 바로 다음 시점의 오일 온도(OT)를 예측하는 <span class="nw">1-step ahead</span> 회귀입니다. 기준선은 같은 구조의 LSTM-AE이며, 두 모델 모두 복원 · 예측 손실을 함께 학습합니다.</p>
   <div class="res">
+    <dl class="kv kv-s">
+      <dt>데이터</dt><dd>ETTm1, 15분 간격 전기 변압기 데이터</dd>
+      <dt>과제</dt><dd>부하 6종 24시간(96 시점) → 바로 다음 시점의 오일 온도(OT), <span class="nw">1-step ahead</span></dd>
+      <dt>기준선</dt><dd>같은 구조의 LSTM-AE (같은 손실로 학습)</dd>
+      <dt>지표</dt><dd>MSE · MAE</dd>
+    </dl>
     <div>
       <table class="rt">
         <thead><tr><th>모델</th><th>MSE</th><th>MAE</th></tr></thead>
@@ -798,15 +808,18 @@ figure{margin:0}
       </table>
       <p class="rt-n">위 두 줄 = 논문 Table I · * 발표 자료에 더한 비교</p>
     </div>
-    <ul class="fd">
-      <li><b>짧은 변동 구간</b> (논문 Fig. 2) 기준선은 평탄한 추세로 수렴했지만, 제안 모델은 빠른 국소 변동을 따라갔습니다.</li>
-      <li><b>α 민감도</b> (논문 Fig. 3) 제안 모델은 α ≈ 0.05에서 오차가 가장 낮아, 적당한 복원 신호가 예측을 도왔습니다.</li>
-      <li><b><i>z</i>만 입력</b> 오히려 기준선보다 나빠, <i>x</i><sub><i>T</i></sub>가 단기 변동을 잡는 데 필요했습니다.</li>
-    </ul>
   </div>
+  <dl class="kv kv-f">
+    <dt>짧은 변동 구간</dt><dd>기준선은 평탄한 추세로 수렴했지만, 제안 모델은 빠른 국소 변동을 따라감 <span class="src">논문 Fig. 2</span></dd>
+    <dt>α 민감도</dt><dd>제안 모델은 α ≈ 0.05에서 오차가 가장 낮음 — 적당한 복원 신호가 예측을 도움 <span class="src">논문 Fig. 3</span></dd>
+    <dt><i>z</i>만 입력</dt><dd>오히려 기준선보다 나빠짐 — <i>x</i><sub><i>T</i></sub>가 단기 변동을 잡는 데 필요 <span class="src">발표 자료</span></dd>
+  </dl>
 
   <h2 class="s">4. 결론과 향후 과제 <span class="sub">Conclusion &amp; Future Work</span></h2>
-  <p class="pp">복원 중심의 LSTM-AE에 예측 헤드를 더해 복원 능력을 유지하면서 1-step 예측 오차를 줄였습니다. 향후 과제로 denoising branch, <span class="nw">multi-step</span> · 장기 예측, 다른 도메인으로의 확장을 제시했습니다.</p>
+  <dl class="kv">
+    <dt>결론</dt><dd>복원 능력을 유지하면서 1-step 예측 오차를 MSE 30.5 % · MAE 19.0 % 줄임</dd>
+    <dt>향후 과제</dt><dd>denoising branch · <span class="nw">multi-step</span> 장기 예측 · 다른 도메인으로 확장</dd>
+  </dl>
 </div>
 
   <h2 class="s">공저 논문</h2>
@@ -911,7 +924,7 @@ figure{margin:0}
     <div>
       <h4>활동 · 교육</h4>
       <ul class="act">
-        <li><b>AI 학술 동아리 DeepInt 창립 멤버 · 회장</b><span class="dt2">2022.07 – 2022.12 · 2025.01 – 2025.12</span><br>2022년 Python 스터디 운영, 2025년 알고리즘 스터디와 학술발표회, AI 아이디어 경진대회 기획·운영</li>
+        <li><b>AI 학술 동아리 DeepInt 창립 멤버 · 회장</b><span class="dt2">2022.07 – 2022.12 · 2025.01 – 2025.12</span><br>2022년 창립 멤버 및 회장으로서 Python 스터디 운영<br>2025년 회장으로서 알고리즘 스터디, 학술발표회 및 AI 아이디어 경진대회 기획·운영</li>
         <li><b>울산대학교 SW중심대학사업단 강의보조</b><span class="dt2">2026.08 – 2026.09</span><br>SK에너지 재직자 대상 AI·SW 교육 지원, 프로젝트의 데이터 전처리와 모델 학습 기술 자문</li>
         <li><b>UCA슈퍼컴퓨팅학원 코딩 강사</b><span class="dt2">2025.10 –</span><br>Python 프로그래밍과 데이터 분석 교육</li>
       </ul>
