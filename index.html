@@ -104,28 +104,7 @@ html[data-lang="ko"] h2{letter-spacing:.08em}
 .tl li{position:relative;padding:3px 0 5px;font-size:14.5px}
 .tl li .dot{position:absolute;left:-24px;top:9px}
 .tl .m{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px;font-size:13.5px}
-/* 학부연구생 기간 막대 */
-.ra{--yrs:6;margin:0 0 26px;padding:14px 16px 8px;border:1px solid var(--line);border-radius:12px}
-.ra-h{margin:0 0 10px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
-.ra-t{font-weight:500;letter-spacing:0}
-.ra-row,.ra-ax{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center}
-.ra-row{margin:0 0 8px}
-.ra-l{font-size:14px;color:var(--ink);font-weight:600;line-height:1.35}
-.ra-l small{display:block;font-size:12px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
-.ra-tr{position:relative;height:26px;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100% / var(--yrs)) 100%;border-right:1px solid var(--line)}
-.ra-bar{position:absolute;top:7px;height:12px;border-radius:6px;background:var(--ink)}
-.ra-bar.on{background:linear-gradient(to right,var(--ink) 75%,var(--lane2))}
-.ra-bar.on::after{content:"";position:absolute;right:-4px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(217,83,43,.18)}
-.ra-n{position:absolute;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
-.ra-ax .ra-tr{height:auto;background:none;border:0;display:flex}
-.ra-ax .ra-tr span{flex:1;text-align:center;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-@media (max-width:680px){
-  .ra{padding:12px 12px 6px}
-  .ra-row{grid-template-columns:1fr;gap:4px;margin-bottom:12px}
-  .ra-ax{grid-template-columns:1fr}
-  .ra-ax > span:first-child{display:none}
-  .ra-n{font-size:12px}
-}
+.tl .dur{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* 연구 · 논문 (썸네일 + 글) */
 .item{display:grid;grid-template-columns:220px 1fr;gap:26px;padding:20px 0;border-top:1px solid var(--line)}
@@ -285,30 +264,16 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
     <span><i class="dot k-a"></i><span class="en">Activity · Teaching</span><span class="ko">활동 · 교육</span></span>
   </div>
 
-  <!-- 학부연구생 기간: 막대 길이 · 개월 수는 스크립트가 오늘 날짜로 다시 계산 (아래 값은 2026.12 기준) -->
-  <div class="ra">
-    <p class="ra-h"><span class="en">Undergraduate research assistant</span><span class="ko">학부연구생 기간</span><span class="ra-t"><span class="en"> · 40 months in total so far</span><span class="ko"> · 합계 3년 4개월째</span></span></p>
-    <div class="ra-row" data-s="2021-09" data-e="2023-02">
-      <span class="ra-l"><span class="en">Prof. Jin-Ho Chung’s lab</span><span class="ko">정진호 교수 연구실</span><small><span class="en">Sep. 2021 – Feb. 2023</span><span class="ko">2021.09 – 2023.02</span></small></span>
-      <div class="ra-tr"><div class="ra-bar" style="left:11.111%;width:25%"></div><span class="ra-n" style="left:calc(36.111% + 8px)"><span class="en">18 months</span><span class="ko">1년 6개월</span></span></div>
-    </div>
-    <div class="ra-row" data-s="2025-03" data-e="now">
-      <span class="ra-l"><span class="en">Data Intelligence of AI Lab</span><span class="ko">안대한 교수 연구실</span><small><span class="en">Mar. 2025 – present</span><span class="ko">2025.03 – 현재</span></small></span>
-      <div class="ra-tr"><div class="ra-bar on" style="left:69.444%;width:30.556%"></div><span class="ra-n l" style="right:calc(30.556% + 8px)"><span class="en">22 months so far</span><span class="ko">1년 10개월째</span></span></div>
-    </div>
-    <div class="ra-ax"><span></span><div class="ra-tr"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
-  </div>
-
   <div class="year"><div class="y">2021–23</div>
     <ul class="tl">
-      <li><i class="dot k-r"></i><span class="m">2021.09 – 2023.02</span><span class="en">Undergraduate research assistant, Prof. Jin-Ho Chung’s lab</span><span class="ko">정진호 교수 연구실 학부연구생</span></li>
+      <li><i class="dot k-r"></i><span class="m">2021.09 – 2023.02</span><span class="en">Undergraduate research assistant, Prof. Jin-Ho Chung’s lab <span class="dur">(18 months)</span></span><span class="ko">정진호 교수 연구실 학부연구생 <span class="dur">(18개월)</span></span></li>
       <li><i class="dot k-a"></i><span class="m">2022.07–12</span><span class="en">Founding member and president of the AI academic club ‘DeepInt’</span><span class="ko">AI 학술 동아리 DeepInt 창립 멤버 · 회장</span></li>
     </ul>
   </div>
   <div class="year"><div class="y">2025</div>
     <ul class="tl">
       <li><i class="dot k-a"></i><span class="m">01–12</span><span class="en">President of the AI academic club ‘DeepInt’</span><span class="ko">AI 학술 동아리 DeepInt 회장</span></li>
-      <li><i class="dot k-r"></i><span class="m">03</span><span class="en">Joined the Data Intelligence of AI Lab (Prof. Daehan Ahn) as an undergraduate research assistant</span><span class="ko">안대한 교수 연구실 학부연구생 시작</span></li>
+      <li><i class="dot k-r"></i><span class="m">03</span><span class="en">Joined the Data Intelligence of AI Lab (Prof. Daehan Ahn) as an undergraduate research assistant <span class="dur" data-s="2025-03">(22 months so far)</span></span><span class="ko">안대한 교수 연구실 학부연구생 시작 <span class="dur" data-s="2025-03">(22개월째)</span></span></li>
       <li><i class="dot k-p"></i><span class="m">05</span><span class="en">KIICE Spring Conference paper on welding defect classification (third author)</span><span class="ko">한국정보통신학회 춘계학술대회 용접 결함 분류 논문 (제3저자)</span></li>
       <li><i class="dot k-s"></i><span class="m">09–10</span><span class="en">GNN fundamentals seminars: GNN overview, GraphSAGE</span><span class="ko">GNN 기초 세미나: GNN 개요 · GraphSAGE</span></li>
       <li><i class="dot k-a"></i><span class="m">10</span><span class="en">Started teaching Python and data analysis at UCA Supercomputing Academy</span><span class="ko">UCA슈퍼컴퓨팅학원 Python · 데이터 분석 강의 시작</span></li>
@@ -323,7 +288,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
       <li><i class="dot k-a"></i><span class="m">08–09</span><span class="en">Teaching assistant at the National Center of Excellence in Software: AI/SW training for SK Energy employees</span><span class="ko">SW중심대학사업단 SK에너지 재직자 AI·SW 교육 강의보조</span></li>
       <li><i class="dot k-p"></i><span class="m">09–11</span><span class="en">Prepared a co-first-authored paper for HCI KOREA 2027 (under review)</span><span class="ko">HCI KOREA 2027 공동 제1저자 논문 준비 (심사 중)</span></li>
       <li><i class="dot k-s"></i><span class="m">10</span><span class="en">Theory seminar: the Fourier transform</span><span class="ko">이론 세미나: 푸리에 변환</span></li>
-      <li><i class="dot k-r"></i><span class="m">10</span><span class="en">Completed the HD Hyundai Heavy Industries industry–academia project</span><span class="ko">HD현대중공업 산학 연구과제 종료</span></li>
+      <li><i class="dot k-r"></i><span class="m">10</span><span class="en">Handed over my work on the HD Hyundai Heavy Industries industry–academia project</span><span class="ko">HD현대중공업 산학 연구과제 인수인계</span></li>
       <li><i class="dot k-s"></i><span class="m">12</span><span class="en">Theory seminar: graph signal processing (GSP)</span><span class="ko">이론 세미나: 그래프 신호 처리(GSP)</span></li>
     </ul>
   </div>
@@ -458,28 +423,13 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   }
   items.forEach(function(i){ i.addEventListener('mouseenter',function(){focus(i.getAttribute('data-c'));}); i.addEventListener('mouseleave',function(){focus(null);}); });
   cls.forEach(function(g){ g.addEventListener('mouseenter',function(){focus(g.getAttribute('data-c'));}); g.addEventListener('mouseleave',function(){focus(null);}); });
-  /* 학부연구생 기간: 오늘 날짜로 막대 길이 · 개월 수 계산 */
+  /* 진행 중인 학부연구생 개월 수: 시작 달부터 이번 달까지 */
   (function(){
-    var box=document.querySelector('.ra'); if(!box) return;
-    var rows=[].slice.call(box.querySelectorAll('.ra-row[data-s]')), now=new Date(), NOW=now.getFullYear()*12+now.getMonth();
-    function idx(t){ if(t==='now') return NOW; var a=t.split('-'); return (+a[0])*12+(+a[1]-1); }
-    var y0=2021, y1=Math.max(2027, now.getFullYear()+1), A=y0*12, span=(y1-y0)*12;
-    box.style.setProperty('--yrs', y1-y0);
-    var tot=0, anyLive=false;
-    function kofmt(n){ var yy=Math.floor(n/12), mm=n%12; return [yy?yy+'년':'', mm?mm+'개월':''].filter(Boolean).join(' '); }
-    rows.forEach(function(r){
-      var s=idx(r.getAttribute('data-s')), e=idx(r.getAttribute('data-e'))+1, n=e-s, live=r.getAttribute('data-e')==='now';
-      tot+=n; if(live) anyLive=true;
-      var L=(s-A)/span*100, Wd=n/span*100, bar=r.querySelector('.ra-bar'), lab=r.querySelector('.ra-n');
-      bar.style.left=L+'%'; bar.style.width=Wd+'%';
-      if(lab.classList.contains('l')) lab.style.right='calc('+(100-L)+'% + 8px)'; else lab.style.left='calc('+(L+Wd)+'% + 8px)';
-      lab.querySelector('.ko').textContent=kofmt(n)+(live?'째':''); lab.querySelector('.en').textContent=n+' months'+(live?' so far':'');
+    var now=new Date(), NOW=now.getFullYear()*12+now.getMonth();
+    [].forEach.call(document.querySelectorAll('.dur[data-s]'),function(el){
+      var a=el.getAttribute('data-s').split('-'), n=NOW-((+a[0])*12+(+a[1]-1))+1; if(!(n>0)) return;
+      el.textContent=el.closest('.ko')?'('+n+'개월째)':'('+n+' months so far)';
     });
-    var t=box.querySelector('.ra-t');
-    if(t){ t.querySelector('.ko').textContent=' · 합계 '+kofmt(tot)+(anyLive?'째':''); t.querySelector('.en').textContent=' · '+tot+' months in total'+(anyLive?' so far':''); }
-    var ax=box.querySelector('.ra-ax .ra-tr'), h='';
-    for(var y=y0;y<y1;y++) h+='<span>'+y+'</span>';
-    ax.innerHTML=h;
   })();
 })();
 </script>
