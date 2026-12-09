@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dongjin Heo</title>
+<meta name="description" content="Dongjin Heo (허동진) — a record of research, papers, seminars, and activities.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%231B2A41' stroke-width='2'%3E%3Cline x1='8' y1='9' x2='23' y2='13'/%3E%3Cline x1='8' y1='9' x2='12' y2='24'/%3E%3Cline x1='23' y1='13' x2='12' y2='24'/%3E%3C/g%3E%3Ccircle cx='8' cy='9' r='4' fill='%231B2A41'/%3E%3Ccircle cx='23' cy='13' r='4' fill='%23fff' stroke='%231B2A41' stroke-width='2'/%3E%3Ccircle cx='12' cy='24' r='4.2' fill='%23D9532B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>
+/* 언어: 저장된 선택 → 브라우저 언어 → 영어 */
+(function(){
+  var l=null; try{l=localStorage.getItem('lang');}catch(e){}
+  if(l!=='en'&&l!=='ko'){ l=((navigator.language||'').toLowerCase().indexOf('ko')===0)?'ko':'en'; }
+  document.documentElement.setAttribute('data-lang',l); document.documentElement.lang=l;
+})();
+</script>
+<style>
+:root{
+  --ink:#1B2A41; --text:#2B3038; --soft-text:#4A5260; --muted:#7A818C;
+  --line:#E2E6EB; --line-strong:#B6BDC8; --soft:#F3F5F8; --lane2:#6E7C93; --accent:#D9532B;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:#fff;color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15.5px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong);transition:border-color .2s,color .2s}
+a:hover{border-bottom-color:var(--ink)}
+svg text{font-family:inherit}
+html[data-lang="en"] .ko{display:none!important}
+html[data-lang="ko"] .en{display:none!important}
+
+.wrap{max-width:860px;margin:0 auto;padding:40px 24px 64px}
+.top{display:flex;justify-content:flex-end;margin-bottom:8px}
+.lang{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden}
+.lang button{appearance:none;border:0;background:#fff;color:var(--muted);font:inherit;font-size:12.5px;padding:4px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* 머리 */
+.hero{display:grid;grid-template-columns:1fr 210px;gap:40px;align-items:start;margin-top:8px}
+.name{margin:0;font-size:34px;line-height:1.2;color:var(--ink);font-weight:700;letter-spacing:-.015em}
+.name .alt{font-size:18px;color:var(--muted);font-weight:500;margin-left:10px;letter-spacing:0}
+.aff{margin:8px 0 14px;color:var(--soft-text);font-size:14.5px}
+.hero p.bio{margin:0 0 10px}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14.5px}
+.links a{font-weight:600}
+
+/* 관심 분야 그래프 */
+.ava{width:100%;height:auto;display:block}
+.ava .e{stroke:var(--ink);stroke-opacity:.35;stroke-width:1.2}
+.ava .x{stroke:var(--ink);stroke-opacity:.18;stroke-width:1;stroke-dasharray:3 3}
+.ava .h{stroke:var(--accent);stroke-opacity:.7;stroke-width:1.3}
+.ava .na{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.ava .nb{fill:var(--ink)}
+.ava .nc{fill:#fff;stroke:var(--lane2);stroke-width:1.6;stroke-dasharray:2.5 2}
+.ava .hub{fill:var(--accent)}
+.ava .ring{fill:none;stroke:var(--accent);stroke-opacity:.4}
+.ava .cl,.ava .hl-x{transition:opacity .25s}
+.ava.foc .cl:not(.on){opacity:.15}
+.ava.foc .hl-x{opacity:.15}
+.ints{list-style:none;margin:10px 0 0;padding:0;font-size:12.8px;line-height:1.45}
+.ints .h{font-size:11.5px;letter-spacing:.1em;color:var(--muted);font-weight:700;margin:0 0 6px;text-transform:uppercase}
+html[data-lang="ko"] .ints .h{letter-spacing:.04em}
+.ints li{display:flex;gap:8px;align-items:flex-start;padding:3px 6px;margin:0 -6px;border-radius:6px;cursor:default;transition:background .2s}
+.ints li:hover,.ints li.on{background:var(--soft)}
+.ints i{flex:0 0 9px;height:9px;margin-top:4px;border-radius:50%}
+.ma{border:1.6px solid var(--ink)}
+.mb{background:var(--ink)}
+.mc{border:1.6px dashed var(--lane2)}
+
+.cap{font-size:12px;color:var(--muted);text-align:center;margin:6px 0 0;line-height:1.5}
+
+/* 관심사 */
+.umb{margin:0 0 16px;font-size:15px;color:var(--text)}
+.umb b{color:var(--ink)}
+.ints2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.int{border:1px solid var(--line);border-radius:10px;padding:14px 16px 16px;transition:border-color .2s,background .2s}
+.int:hover,.int.on{border-color:var(--line-strong);background:var(--soft)}
+.int .t{display:flex;gap:9px;align-items:flex-start;font-weight:700;color:var(--ink);font-size:15px;line-height:1.4;margin:0 0 6px}
+.int .t i{flex:0 0 10px;height:10px;margin-top:5px;border-radius:50%}
+.int p{margin:0;font-size:13.5px;color:var(--soft-text);line-height:1.6}
+
+/* 절 */
+h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:52px 0 18px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;border-top:1px solid var(--line)}
+html[data-lang="ko"] h2{letter-spacing:.08em}
+
+/* 기록 (연도별 노드 줄) */
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted);margin:-6px 0 14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.k-r{background:var(--ink);border:1.6px solid var(--ink)}
+.k-p{background:var(--accent);border:1.6px solid var(--accent)}
+.k-s{background:#fff;border:1.6px solid var(--ink)}
+.k-a{background:#fff;border:1.6px dashed var(--lane2)}
+.year{display:grid;grid-template-columns:76px 1fr;gap:16px;margin:0 0 6px}
+.year .y{font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;padding-top:1px}
+.tl{list-style:none;margin:0 0 18px;padding:0 0 0 24px;position:relative}
+.tl::before{content:"";position:absolute;left:4.5px;top:9px;bottom:10px;border-left:1px solid var(--line-strong)}
+.tl li{position:relative;padding:3px 0 5px;font-size:14.5px}
+.tl li .dot{position:absolute;left:-24px;top:9px}
+.tl .m{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px;font-size:13.5px}
+
+/* 연구 · 논문 (썸네일 + 글) */
+.item{display:grid;grid-template-columns:168px 1fr;gap:26px;padding:20px 0;border-top:1px solid var(--line)}
+h2 + .item{border-top:0}
+.thumb{width:168px;height:105px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.thumb svg{width:100%;height:100%;display:block}
+.thumb.blank{display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--muted);font-size:12.5px;letter-spacing:.06em}
+.it-t{font-weight:700;color:var(--ink);font-size:15.5px;line-height:1.45;margin:0 0 4px}
+.it-sub{font-size:14px;color:var(--ink);margin:0 0 4px}
+.it-a{font-size:14px;color:var(--soft-text);margin:0}
+.it-a b{color:var(--ink)}
+.it-v{font-size:14px;color:var(--soft-text);margin:2px 0 0;font-style:italic}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tag{font-size:12px;color:var(--ink);border:1px solid var(--line-strong);border-radius:999px;padding:1px 9px}
+.tag.hl{border-color:var(--accent);color:var(--accent)}
+.it-s{font-size:14px;margin:8px 0 0;color:var(--text)}
+.it-l{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;margin-top:8px}
+.it-l a{font-weight:600}
+.foot{font-size:12.5px;color:var(--muted);margin-top:10px}
+ul.b{margin:8px 0 0;padding-left:18px;font-size:14px}
+ul.b li{margin:2px 0}
+
+/* 썸네일 그림 */
+.thumb .e{stroke:var(--line-strong);stroke-width:1}
+.thumb .s{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.thumb .nd{fill:#fff;stroke:var(--ink);stroke-width:1.3}
+.thumb .bx{fill:#fff;stroke:var(--ink);stroke-width:1.2}
+.thumb .t{font-size:8.5px;fill:var(--soft-text)}
+.thumb .tb{font-size:8.5px;fill:var(--ink);font-weight:700}
+.thumb .acc{stroke:var(--line-strong);stroke-width:1.4;fill:none;transition:stroke .3s}
+.thumb .soft{fill:var(--soft)}
+.thumb .por{fill:none;stroke:var(--ink);stroke-width:1}
+.thumb .box{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 2;opacity:0;transition:opacity .3s}
+.thumb .sw{transition:opacity .35s}
+.thumb .sw.alt{opacity:0}
+.item:hover .thumb .sw.base{opacity:0}
+.item:hover .thumb .sw.alt{opacity:1}
+.item:hover .thumb .acc{stroke:var(--accent)}
+.item:hover .thumb .box{opacity:1}
+
+/* 세미나 표 */
+.sem{width:100%;border-collapse:collapse;font-size:14.5px}
+.sem th{text-align:left;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:700;padding:14px 0 6px;border-bottom:1px solid var(--line-strong)}
+.sem td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.sem td.v{color:var(--soft-text);font-size:13.5px;padding-left:12px}
+.sem td.d{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-size:13.5px;padding-left:12px}
+.sem b{color:var(--ink);font-weight:600}
+
+.plain{list-style:none;margin:0;padding:0}
+.plain li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.plain li:first-child{border-top:0}
+.plain .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 16px}
+.plain .r b{color:var(--ink);font-weight:600;min-width:0}
+.plain .r > span{color:var(--muted);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plain p{margin:2px 0 0;color:var(--soft-text);font-size:14px}
+
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:680px){
+  .wrap{padding:24px 16px 48px}
+  .hero{grid-template-columns:1fr;gap:18px}
+  .side{max-width:260px}
+  .name{font-size:28px}
+  .item{grid-template-columns:1fr;gap:12px}
+  .year{grid-template-columns:1fr;gap:2px}
+  .ints2{grid-template-columns:1fr}
+  .sem td.v{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+
+  <!-- ================= 머리 ================= -->
+  <header class="hero">
+    <div>
+      <h1 class="name"><span class="en">Dongjin Heo</span><span class="ko">허동진</span><span class="alt en">허동진</span><span class="alt ko">Dongjin Heo</span></h1>
+      <p class="aff">
+        <span class="en">AI Convergence, University of Ulsan · Undergraduate researcher, Data Intelligence of AI Lab (Prof. Daehan Ahn)</span>
+        <span class="ko">울산대학교 IT융합학부 AI융합전공 · 안대한 교수님 연구실(Data Intelligence of AI Lab) 학부연구생</span>
+      </p>
+      <p class="bio en">This page keeps a record of the research, papers, seminars, and activities I have worked on. Most of my work so far has been on graph neural networks for multivariate time series, and I am especially interested in how models learn the relations between the parts of their data.</p>
+      <p class="bio ko">지금까지 해 온 연구, 논문, 세미나, 활동을 정리해 두는 곳입니다. 주로 다변량 시계열을 다루는 그래프 신경망을 공부하고 연구해 왔고, 그중에서도 모델이 데이터 요소 사이의 관계를 어떻게 학습하는지에 관심이 많습니다.</p>
+      <div class="links">
+        <a href="mailto:yeunho0329@gmail.com">Email</a>
+        <a href="assets/CV_Heo_Dongjin.pdf">CV</a>
+        <a href="https://github.com/ZlataN-AI">GitHub</a>
+        <a href="https://drive.google.com/drive/folders/1IELzutRd43bpEBGu2PzbO0bghoyE7y9t?usp=sharing"><span class="en">Seminar slides</span><span class="ko">세미나 자료</span></a>
+      </div>
+    </div>
+
+    <div class="side">
+      <svg class="ava" viewBox="0 0 220 220" role="img" aria-label="Interests as a graph">
+        <g class="hl-x">
+          <line class="x" x1="96" y1="76" x2="140" y2="52"/><line class="x" x1="128" y1="182" x2="184" y2="100"/>
+        </g>
+        <g class="cl" data-c="a">
+          <line class="e" x1="48" y1="58" x2="82" y2="40"/><line class="e" x1="48" y1="58" x2="58" y2="96"/><line class="e" x1="82" y1="40" x2="96" y2="76"/><line class="e" x1="58" y1="96" x2="96" y2="76"/><line class="e" x1="48" y1="58" x2="96" y2="76"/>
+          <circle class="na" cx="48" cy="58" r="5.5"/><circle class="na" cx="82" cy="40" r="5.5"/><circle class="na" cx="58" cy="96" r="5.5"/><circle class="na" cx="96" cy="76" r="5.5"/>
+        </g>
+        <g class="cl" data-c="b">
+          <line class="e" x1="140" y1="52" x2="176" y2="64"/><line class="e" x1="140" y1="52" x2="150" y2="96"/><line class="e" x1="176" y1="64" x2="184" y2="100"/><line class="e" x1="150" y1="96" x2="184" y2="100"/><line class="e" x1="176" y1="64" x2="150" y2="96"/>
+          <circle class="nb" cx="140" cy="52" r="5.5"/><circle class="nb" cx="176" cy="64" r="5.5"/><circle class="nb" cx="150" cy="96" r="5.5"/><circle class="nb" cx="184" cy="100" r="5.5"/>
+        </g>
+        <g class="cl" data-c="c">
+          <line class="e" x1="70" y1="160" x2="106" y2="148"/><line class="e" x1="70" y1="160" x2="86" y2="190"/><line class="e" x1="106" y1="148" x2="128" y2="182"/><line class="e" x1="86" y1="190" x2="128" y2="182"/><line class="e" x1="106" y1="148" x2="86" y2="190"/>
+          <circle class="nc" cx="70" cy="160" r="5.5"/><circle class="nc" cx="106" cy="148" r="5.5"/><circle class="nc" cx="86" cy="190" r="5.5"/><circle class="nc" cx="128" cy="182" r="5.5"/>
+        </g>
+        <g>
+          <line class="h" x1="116" y1="112" x2="96" y2="76"/><line class="h" x1="116" y1="112" x2="150" y2="96"/><line class="h" x1="116" y1="112" x2="106" y2="148"/>
+          <circle class="ring" cx="116" cy="112" r="12"/><circle class="hub" cx="116" cy="112" r="6"/>
+          <title>Structural representation learning</title>
+        </g>
+      </svg>
+      <p class="cap"><span class="en">Three interests meeting in structural representation learning</span><span class="ko">구조적 표현학습에서 만나는 세 관심사</span></p>
+    </div>
+  </header>
+
+  <!-- ================= 관심사 ================= -->
+  <h2><span class="en">Interests</span><span class="ko">관심사</span></h2>
+  <p class="umb"><span class="en">Broadly, I am interested in <b>structural representation learning</b>: learning representations of the structure of data and the relations between its parts, and understanding how far those learned relations can be trusted.</span><span class="ko">크게 보면 <b>구조적 표현학습</b>에 관심이 있습니다. 데이터의 구조와 요소 사이의 관계를 표현으로 학습하는 것, 그리고 그렇게 학습된 관계를 얼마나 믿을 수 있는지입니다.</span></p>
+  <div class="ints2">
+    <div class="int" data-c="a">
+      <p class="t"><i class="ma"></i><span><span class="en">Graph representation learning</span><span class="ko">그래프 표현학습</span></span></p>
+      <p><span class="en">Graph neural networks and graph signal processing: combining graph structure and node attributes into representations that serve many tasks.</span><span class="ko">그래프 신경망과 그래프 신호 처리. 그래프의 구조와 노드 속성을 결합해 여러 과제에 쓸 수 있는 표현을 학습하는 방법.</span></p>
+    </div>
+    <div class="int" data-c="b">
+      <p class="t"><i class="mb"></i><span><span class="en">Relations in multivariate time series</span><span class="ko">다변량 시계열의 관계</span></span></p>
+      <p><span class="en">Spatio-temporal graphs that model how sensors or variables relate over time, applied to tasks such as anomaly detection and forecasting.</span><span class="ko">센서나 변수 사이의 관계를 시간과 함께 다루는 시공간 그래프, 그리고 이를 이상 탐지 · 예측 같은 과제에 쓰는 방법.</span></p>
+    </div>
+    <div class="int" data-c="c">
+      <p class="t"><i class="mc"></i><span><span class="en">Reliability of learned structure</span><span class="ko">학습된 구조의 신뢰성</span></span></p>
+      <p><span class="en">Whether learned relations hold when the random seed or the graph construction changes (reproducibility, robustness), and whether they can serve as evidence for interpretation (interpretability).</span><span class="ko">seed나 그래프 구성이 바뀌어도 학습된 관계가 유지되는지(재현성 · 강건성), 그리고 그 관계를 해석의 근거로 쓸 수 있는지(해석 가능성).</span></p>
+    </div>
+  </div>
+
+  <!-- ================= 기록 ================= -->
+  <h2><span class="en">Timeline</span><span class="ko">기록</span></h2>
+  <div class="legend">
+    <span><i class="dot k-r"></i><span class="en">Research</span><span class="ko">연구</span></span>
+    <span><i class="dot k-p"></i><span class="en">Paper</span><span class="ko">논문</span></span>
+    <span><i class="dot k-s"></i><span class="en">Seminar</span><span class="ko">세미나</span></span>
+    <span><i class="dot k-a"></i><span class="en">Activity · Teaching</span><span class="ko">활동 · 교육</span></span>
+  </div>
+
+  <div class="year"><div class="y">2026</div>
+    <ul class="tl">
+      <li><i class="dot k-r"></i><span class="m">10</span><span class="en">Finished the HD Hyundai Heavy Industries industry–academia project</span><span class="ko">HD현대중공업 산학 연구과제 종료</span></li>
+      <li><i class="dot k-s"></i><span class="m">10</span><span class="en">Theory seminar: the Fourier transform</span><span class="ko">이론 세미나: 푸리에 변환</span></li>
+      <li><i class="dot k-a"></i><span class="m">08–09</span><span class="en">Teaching assistant, AI/SW training for SK Energy employees</span><span class="ko">SW중심대학사업단 SK에너지 재직자 AI·SW 교육 강의보조</span></li>
+      <li><i class="dot k-s"></i><span class="m">05–08</span><span class="en">Paper seminars on GNN-based multivariate time-series anomaly detection (6 papers)</span><span class="ko">GNN 기반 다변량 시계열 이상 탐지 논문 세미나 6편</span></li>
+      <li><i class="dot k-s"></i><span class="m">03–05</span><span class="en">Concept lectures: history of GNNs, GAT, GIN</span><span class="ko">개념 강의: GNN의 역사 · GAT · GIN</span></li>
+      <li><i class="dot k-p"></i><span class="m">01</span><span class="en">ICEIC 2026 in Macau — first-author paper, oral presentation</span><span class="ko">ICEIC 2026(마카오) 제1저자 논문 구두 발표</span></li>
+    </ul>
+  </div>
+  <div class="year"><div class="y">2025</div>
+    <ul class="tl">
+      <li><i class="dot k-r"></i><span class="m">12</span><span class="en">Started the HD Hyundai Heavy Industries project on ship-engine anomaly detection</span><span class="ko">HD현대중공업 선박 엔진 이상 탐지 산학 연구과제 시작</span></li>
+      <li><i class="dot k-a"></i><span class="m">10</span><span class="en">Started teaching Python and data analysis at UCA Supercomputing Academy</span><span class="ko">UCA슈퍼컴퓨팅학원 Python · 데이터 분석 강의 시작</span></li>
+      <li><i class="dot k-s"></i><span class="m">09–10</span><span class="en">Concept lectures: GNN overview, GraphSAGE</span><span class="ko">개념 강의: GNN 개요 · GraphSAGE</span></li>
+      <li><i class="dot k-p"></i><span class="m">05</span><span class="en">KIICE Spring Conference paper on welding defect classification (third author)</span><span class="ko">한국정보통신학회 춘계학술대회 용접 결함 분류 논문 (제3저자)</span></li>
+      <li><i class="dot k-r"></i><span class="m">03</span><span class="en">Joined the Data Intelligence of AI Lab (Prof. Daehan Ahn) as an undergraduate researcher</span><span class="ko">안대한 교수님 연구실 학부연구생 시작</span></li>
+      <li><i class="dot k-a"></i><span class="m">01–12</span><span class="en">President of the AI academic club DeepInt</span><span class="ko">AI 학술 동아리 DeepInt 회장</span></li>
+    </ul>
+  </div>
+  <div class="year"><div class="y">2021–23</div>
+    <ul class="tl">
+      <li><i class="dot k-r"></i><span class="m">2021.09 – 2023.02</span><span class="en">Undergraduate researcher, Prof. Jin-Ho Chung's lab</span><span class="ko">정진호 교수님 연구실 학부연구생</span></li>
+      <li><i class="dot k-a"></i><span class="m">2021.07 – 12</span><span class="en">Founding member and president of DeepInt</span><span class="ko">DeepInt 창립 멤버 · 회장</span></li>
+    </ul>
+  </div>
+
+  <!-- ================= 연구 ================= -->
+  <h2><span class="en">Research</span><span class="ko">연구</span></h2>
+  <div class="item">
+    <div class="thumb" aria-hidden="true">
+      <svg viewBox="0 0 168 105">
+        <g>
+          <line class="e" x1="40" y1="22" x2="62" y2="36"/><line class="e" x1="62" y1="36" x2="58" y2="64"/><line class="e" x1="58" y1="64" x2="32" y2="76"/><line class="e" x1="32" y1="76" x2="18" y2="50"/><line class="e" x1="18" y1="50" x2="40" y2="22"/><line class="e" x1="40" y1="50" x2="40" y2="22"/><line class="e" x1="40" y1="50" x2="58" y2="64"/><line class="e" x1="40" y1="50" x2="18" y2="50"/>
+          <line class="s" x1="40" y1="50" x2="62" y2="36"/><line class="s" x1="62" y1="36" x2="58" y2="64"/><line class="s" x1="40" y1="22" x2="62" y2="36"/>
+          <circle class="nd" cx="40" cy="22" r="3.6"/><circle class="nd" cx="62" cy="36" r="3.6"/><circle class="nd" cx="58" cy="64" r="3.6"/><circle class="nd" cx="32" cy="76" r="3.6"/><circle class="nd" cx="18" cy="50" r="3.6"/><circle class="nd" cx="40" cy="50" r="3.6"/>
+          <text class="t" x="40" y="95" text-anchor="middle">seed A</text>
+        </g>
+        <text class="t" x="84" y="54" text-anchor="middle" style="font-size:13px">≠</text>
+        <g>
+          <line class="e" x1="128" y1="22" x2="150" y2="36"/><line class="e" x1="150" y1="36" x2="146" y2="64"/><line class="e" x1="146" y1="64" x2="120" y2="76"/><line class="e" x1="120" y1="76" x2="106" y2="50"/><line class="e" x1="106" y1="50" x2="128" y2="22"/><line class="e" x1="128" y1="50" x2="128" y2="22"/><line class="e" x1="128" y1="50" x2="146" y2="64"/><line class="e" x1="128" y1="50" x2="106" y2="50"/>
+          <g class="sw base"><line class="s" x1="128" y1="50" x2="106" y2="50"/><line class="s" x1="106" y1="50" x2="120" y2="76"/><line class="s" x1="128" y1="22" x2="106" y2="50"/></g>
+          <g class="sw alt"><line class="s" x1="128" y1="50" x2="146" y2="64"/><line class="s" x1="146" y1="64" x2="120" y2="76"/><line class="s" x1="128" y1="50" x2="128" y2="22"/></g>
+          <circle class="nd" cx="128" cy="22" r="3.6"/><circle class="nd" cx="150" cy="36" r="3.6"/><circle class="nd" cx="146" cy="64" r="3.6"/><circle class="nd" cx="120" cy="76" r="3.6"/><circle class="nd" cx="106" cy="50" r="3.6"/><circle class="nd" cx="128" cy="50" r="3.6"/>
+          <text class="t" x="128" y="95" text-anchor="middle">seed B</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <p class="it-t"><span class="en">Ship Engine Anomaly Detection — HD Hyundai Heavy Industries</span><span class="ko">선박 엔진 이상 탐지 — HD현대중공업 산학 연구과제</span></p>
+      <p class="it-a"><span class="en">Industry–academia project (RISE Ulsan) · Dec. 2025 – Oct. 2026 · Student researcher</span><span class="ko">RISE 울산 지산학연 공동연구개발사업 · 2025.12 – 2026.10 · 학생연구자</span></p>
+      <ul class="b en">
+        <li>Implemented and benchmarked GNN-based multivariate time-series anomaly detection models.</li>
+        <li>Analyzed the reproducibility of sensor relations learned by graph attention across random seeds.</li>
+        <li>Conducted counterfactual fault-injection experiments to analyze changes in anomaly scores and per-sensor influence, and to explore suspected root-cause sensors.</li>
+      </ul>
+      <ul class="b ko">
+        <li>GNN 기반 다변량 시계열 이상 탐지 모델 구현 및 성능 비교 · 평가</li>
+        <li>Random Seed 변화에 따른 Graph Attention 기반 센서 관계 해석의 재현성 분석</li>
+        <li>Counterfactual 고장 주입 실험으로 센서별 영향 및 이상 원인 센서 분석</li>
+      </ul>
+      <div class="it-l"><a href="portfolio/#p3"><span class="en">Notes on this project (Korean, A4) →</span><span class="ko">과제 정리 노트 (A4) →</span></a></div>
+    </div>
+  </div>
+
+  <!-- ================= 논문 ================= -->
+  <h2><span class="en">Publications</span><span class="ko">논문</span></h2>
+
+  <div class="item">
+    <div class="thumb" aria-hidden="true">
+      <svg viewBox="0 0 168 105">
+        <rect class="soft" x="10" y="10" width="148" height="85" rx="4"/>
+        <path d="M10 46 C 40 40, 70 54, 100 46 S 140 40, 158 48 L 158 62 C 130 56, 110 68, 80 62 S 30 58, 10 64 Z" fill="#fff" stroke="#B6BDC8"/>
+        <circle class="por" cx="62" cy="55" r="3.2"/><circle class="por" cx="104" cy="52" r="2.4"/><circle class="por" cx="118" cy="57" r="1.8"/>
+        <rect class="box" x="54" y="47" width="16" height="16" rx="2"/><rect class="box" x="97" y="45" width="27" height="17" rx="2"/>
+        <text class="t" x="16" y="24">weld bead · porosity</text>
+      </svg>
+    </div>
+    <div>
+      <p class="it-t"><span class="en">Analysis of Limitations and Improvement Strategies for YOLOv5x-seg in Automatic Welding Defect Classification</span><span class="ko">용접 결함 자동 분류를 위한 YOLOv5x-seg 모델의 한계 분석 및 개선 전략</span></p>
+      <p class="it-a"><span class="en">Se-ok Park, Joohwan Ku, <b>Dongjin Heo</b>, Daehan Ahn<sup>†</sup></span><span class="ko">박세옥, 구주환, <b>허동진</b>, 안대한<sup>†</sup></span></p>
+      <p class="it-v"><span class="en">The 57th Spring Conference of KIICE, Jeju, Korea, May 2025</span><span class="ko">한국정보통신학회 2025년도 춘계종합학술대회, 제주, 2025.05</span></p>
+      <div class="tags"><span class="tag"><span class="en">Third author</span><span class="ko">제3저자</span></span><span class="tag en">In Korean</span></div>
+      <div class="it-l"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12304014">DBpia</a></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="thumb" aria-hidden="true">
+      <svg viewBox="0 0 168 105">
+        <rect class="bx" x="6" y="38" width="28" height="26" rx="4"/><text class="tb" x="20" y="54" text-anchor="middle">x</text>
+        <line class="e" x1="34" y1="51" x2="44" y2="51" style="stroke:#1B2A41"/>
+        <rect class="bx" x="44" y="38" width="30" height="26" rx="4"/><text class="t" x="59" y="54" text-anchor="middle">Enc</text>
+        <line class="e" x1="74" y1="51" x2="82" y2="51" style="stroke:#1B2A41"/>
+        <circle class="bx" cx="90" cy="51" r="8"/><text class="tb" x="90" y="54" text-anchor="middle" style="font-style:italic">z</text>
+        <path d="M96 45 C 104 30, 108 22, 116 22" fill="none" stroke="#1B2A41" stroke-width="1"/>
+        <rect class="bx" x="116" y="12" width="44" height="20" rx="4"/><text class="t" x="138" y="25" text-anchor="middle">Dec</text>
+        <path d="M96 57 C 104 72, 108 80, 116 80" fill="none" stroke="#1B2A41" stroke-width="1"/>
+        <rect class="bx" x="116" y="70" width="44" height="20" rx="4"/><text class="t" x="138" y="83" text-anchor="middle">Head → ŷ</text>
+        <path class="acc" d="M20 64 V 96 H 112 C 116 96, 118 92, 118 90"/>
+      </svg>
+    </div>
+    <div>
+      <p class="it-t">Enhancing LSTM-Autoencoder Time Series Forecasting with a Feed-Forward Prediction Head</p>
+      <p class="it-a"><b>Dongjin Heo</b>, Jungmin Lee, Daehan Ahn<sup>†</sup></p>
+      <p class="it-v"><span class="en">The 25th International Conference on Electronics, Information, and Communication (ICEIC), Macau, China, Jan. 2026</span><span class="ko">ICEIC 2026, 마카오, 2026.01</span></p>
+      <div class="tags"><span class="tag hl"><span class="en">First author</span><span class="ko">제1저자</span></span><span class="tag"><span class="en">Oral presentation (presenter)</span><span class="ko">구두 발표(발표자)</span></span></div>
+      <p class="it-s"><span class="en">A feed-forward prediction head reads the LSTM-AE latent vector together with the last input step. On ETTm1 it lowers MSE by 30.5% compared with the LSTM-AE baseline.</span><span class="ko">LSTM-AE의 잠재 벡터와 마지막 시점 입력을 함께 읽는 Feed-Forward 예측 헤드를 더해, ETTm1에서 기존 LSTM-AE 대비 MSE를 30.5 % 줄였습니다.</span></p>
+      <div class="it-l"><a href="https://doi.org/10.1109/ICEIC69189.2026.11386065">DOI</a><a href="portfolio/#p5"><span class="en">Notes (Korean)</span><span class="ko">정리 노트</span></a></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="thumb blank" aria-hidden="true"><span class="en">UNDER REVIEW</span><span class="ko">심사 중</span></div>
+    <div>
+      <p class="it-t"><span class="en">Co-first-authored paper under double-blind review</span><span class="ko">공동 제1저자 논문 · 블라인드 심사 중</span></p>
+      <p class="it-v"><span class="en">HCI KOREA 2027, The HCI Society of Korea, Jan. 2027</span><span class="ko">한국HCI학회 HCI KOREA 2027 학술대회, 2027.01</span></p>
+      <div class="tags"><span class="tag hl"><span class="en">Co-first author</span><span class="ko">공동 제1저자</span></span><span class="tag"><span class="en">Under review</span><span class="ko">심사 중</span></span><span class="tag en">In Korean</span></div>
+      <p class="it-s"><span class="en">Title and authors are withheld until the review decision.</span><span class="ko">심사 결과가 나올 때까지 제목과 저자는 공개하지 않습니다.</span></p>
+    </div>
+  </div>
+  <p class="foot"><span class="en">† Corresponding author</span><span class="ko">† 교신저자</span></p>
+
+  <!-- ================= 세미나 ================= -->
+  <h2><span class="en">Lab Seminars</span><span class="ko">연구실 세미나</span></h2>
+  <table class="sem">
+    <thead><tr><th colspan="3"><span class="en">PAPER SEMINARS · GNN-BASED MULTIVARIATE TIME-SERIES ANOMALY DETECTION</span><span class="ko">논문 발표 · GNN 기반 다변량 시계열 이상 탐지</span></th></tr></thead>
+    <tbody>
+      <tr><td><b>MDGAD</b></td><td class="v">AAAI 2024 (Student Abstract)</td><td class="d">2026.05</td></tr>
+      <tr><td><b>GDN</b></td><td class="v">AAAI 2021</td><td class="d">2026.06</td></tr>
+      <tr><td><b>MST-GAT</b></td><td class="v">Information Fusion 2023</td><td class="d">2026.07</td></tr>
+      <tr><td><b>Graph-MoE</b></td><td class="v">AAAI 2025</td><td class="d">2026.07</td></tr>
+      <tr><td><b>TopoGDN</b></td><td class="v">CIKM 2024</td><td class="d">2026.08</td></tr>
+      <tr><td><b>FuSAGNet</b></td><td class="v">KDD 2022</td><td class="d">2026.08</td></tr>
+    </tbody>
+    <thead><tr><th colspan="3"><span class="en">CONCEPT LECTURES · GNN FUNDAMENTALS</span><span class="ko">개념 강의 · GNN 기초</span></th></tr></thead>
+    <tbody>
+      <tr><td><b><span class="en">GNN overview</span><span class="ko">GNN 개요</span></b></td><td class="v"></td><td class="d">2025.09</td></tr>
+      <tr><td><b>GraphSAGE</b></td><td class="v">NeurIPS 2017</td><td class="d">2025.10</td></tr>
+      <tr><td><b><span class="en">History of GNNs</span><span class="ko">GNN의 역사</span></b></td><td class="v"></td><td class="d">2026.03</td></tr>
+      <tr><td><b>GAT</b></td><td class="v">ICLR 2018</td><td class="d">2026.04</td></tr>
+      <tr><td><b>GIN</b></td><td class="v">ICLR 2019</td><td class="d">2026.05</td></tr>
+    </tbody>
+    <thead><tr><th colspan="3"><span class="en">THEORY · OTHER</span><span class="ko">이론 · 그 밖의 발표</span></th></tr></thead>
+    <tbody>
+      <tr><td><b><span class="en">Fourier transform: fundamental concepts and mathematical principles</span><span class="ko">푸리에 변환의 기본 개념 및 수학적 원리</span></b></td><td class="v"></td><td class="d">2026.10</td></tr>
+      <tr><td><b>YOLO</b></td><td class="v">CVPR 2016</td><td class="d">2025.03</td></tr>
+    </tbody>
+  </table>
+  <div class="it-l" style="margin-top:10px"><a href="https://drive.google.com/drive/folders/1IELzutRd43bpEBGu2PzbO0bghoyE7y9t?usp=sharing"><span class="en">Slides (Google Drive) →</span><span class="ko">발표 자료 (Google Drive) →</span></a><a href="portfolio/#p6"><span class="en">How these papers connect (notes)</span><span class="ko">논문 계보 그래프 (정리 노트)</span></a></div>
+
+  <!-- ================= 활동 ================= -->
+  <h2><span class="en">Activities &amp; Teaching</span><span class="ko">활동 · 교육</span></h2>
+  <ul class="plain">
+    <li>
+      <div class="r"><b><span class="en">President, AI Academic Club ‘DeepInt’</span><span class="ko">AI 학술 동아리 딥인트(DeepInt) 회장</span></b><span>2021.07 – 12 · 2025.01 – 12</span></div>
+      <p><span class="en">Founding member and president (2021), led a club-wide Python study group. As president in 2025, organized algorithm study groups, academic presentation sessions, and an AI idea competition.</span><span class="ko">2021년 창립 멤버 및 회장으로서 Python 스터디 운영, 2025년 회장으로서 알고리즘 스터디, 학술발표회 및 AI 아이디어 경진대회 기획 · 운영</span></p>
+    </li>
+    <li>
+      <div class="r"><b><span class="en">Teaching Assistant, National Center of Excellence in Software</span><span class="ko">울산대학교 SW중심대학사업단 강의보조</span></b><span>2026.08 – 09</span></div>
+      <p><span class="en">Supported AI/SW training for SK Energy employees and advised on data preprocessing and model training for their projects.</span><span class="ko">SK에너지 재직자 대상 AI · SW 교육 지원 및 프로젝트 데이터 전처리 · 모델 학습 관련 기술 자문</span></p>
+    </li>
+    <li>
+      <div class="r"><b><span class="en">Instructor, UCA Supercomputing Academy</span><span class="ko">UCA슈퍼컴퓨팅학원 코딩 강사</span></b><span>2025.10 –</span></div>
+      <p><span class="en">Teach Python programming and data analysis.</span><span class="ko">Python 프로그래밍 및 데이터 분석 교육</span></p>
+    </li>
+  </ul>
+
+  <footer>
+    <span>© 2026 <span class="en">Dongjin Heo</span><span class="ko">허동진</span> · <a href="mailto:yeunho0329@gmail.com">yeunho0329@gmail.com</a></span>
+    <span><span class="en">Last updated Dec. 2026</span><span class="ko">최종 수정 2026.12</span></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  /* 언어 버튼 */
+  var btns=[].slice.call(document.querySelectorAll('.lang button'));
+  function setLang(l){
+    root.setAttribute('data-lang',l); root.lang=l;
+    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.getAttribute('data-set')===l));});
+    try{localStorage.setItem('lang',l);}catch(e){}
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){setLang(b.getAttribute('data-set'));}); });
+  setLang(root.getAttribute('data-lang')||'en');
+
+  /* 관심 분야 ↔ 그래프 묶음 */
+  var ava=document.querySelector('.ava'), cls=[].slice.call(document.querySelectorAll('.ava .cl')), items=[].slice.call(document.querySelectorAll('.int[data-c]'));
+  function focus(c){
+    if(!c){ ava.classList.remove('foc'); cls.forEach(function(g){g.classList.remove('on');}); items.forEach(function(i){i.classList.remove('on');}); return; }
+    ava.classList.add('foc');
+    cls.forEach(function(g){g.classList.toggle('on',g.getAttribute('data-c')===c);});
+    items.forEach(function(i){i.classList.toggle('on',i.getAttribute('data-c')===c);});
+  }
+  items.forEach(function(i){ i.addEventListener('mouseenter',function(){focus(i.getAttribute('data-c'));}); i.addEventListener('mouseleave',function(){focus(null);}); });
+  cls.forEach(function(g){ g.addEventListener('mouseenter',function(){focus(g.getAttribute('data-c'));}); g.addEventListener('mouseleave',function(){focus(null);}); });
+})();
+</script>
+</body>
+</html>
