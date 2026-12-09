@@ -105,9 +105,14 @@ html[data-lang="ko"] h2{letter-spacing:.08em}
 .tl .m{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px;font-size:13.5px}
 
 /* 연구 · 논문 (썸네일 + 글) */
-.item{display:grid;grid-template-columns:168px 1fr;gap:26px;padding:20px 0;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:220px 1fr;gap:26px;padding:20px 0;border-top:1px solid var(--line)}
 h2 + .item{border-top:0}
-.thumb{width:168px;height:105px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.thumb{width:220px;height:118px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.thumb.img{height:auto;margin:0;border:0;border-radius:0;overflow:visible}
+.thumb.img a{display:block;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px;transition:border-color .2s}
+.thumb.img a:hover{border-color:var(--line-strong)}
+.thumb.img img{display:block;width:100%;height:auto;border-radius:3px}
+.thumb.img figcaption{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
 .thumb svg{width:100%;height:100%;display:block}
 .thumb.blank{display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--muted);font-size:12.5px;letter-spacing:.06em}
 .it-t{font-weight:700;color:var(--ink);font-size:15.5px;line-height:1.45;margin:0 0 4px}
@@ -194,7 +199,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
       <p class="bio en">This page keeps a record of the research, papers, seminars, and activities I have worked on. Most of my work so far has been on graph neural networks for multivariate time series, and I am especially interested in how models learn the relations between the parts of their data.</p>
       <p class="bio ko">지금까지 해 온 연구, 논문, 세미나, 활동을 정리해 두는 곳입니다. 주로 다변량 시계열을 다루는 그래프 신경망을 공부하고 연구해 왔고, 그중에서도 모델이 데이터 요소 사이의 관계를 어떻게 학습하는지에 관심이 많습니다.</p>
       <div class="links">
-        <a href="mailto:yeunho0329@gmail.com">Email</a>
+        <a href="mailto:yeunho0329@gmail.com">yeunho0329@gmail.com</a>
         <a href="assets/CV_Heo_Dongjin.pdf">CV</a>
         <a href="https://drive.google.com/drive/folders/1IELzutRd43bpEBGu2PzbO0bghoyE7y9t?usp=sharing"><span class="en">Seminar slides</span><span class="ko">세미나 자료</span></a>
       </div>
@@ -285,24 +290,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   <!-- ================= 연구 ================= -->
   <h2><span class="en">Research</span><span class="ko">연구</span></h2>
   <div class="item">
-    <div class="thumb" aria-hidden="true">
-      <svg viewBox="0 0 168 105">
-        <g>
-          <line class="e" x1="40" y1="22" x2="62" y2="36"/><line class="e" x1="62" y1="36" x2="58" y2="64"/><line class="e" x1="58" y1="64" x2="32" y2="76"/><line class="e" x1="32" y1="76" x2="18" y2="50"/><line class="e" x1="18" y1="50" x2="40" y2="22"/><line class="e" x1="40" y1="50" x2="40" y2="22"/><line class="e" x1="40" y1="50" x2="58" y2="64"/><line class="e" x1="40" y1="50" x2="18" y2="50"/>
-          <line class="s" x1="40" y1="50" x2="62" y2="36"/><line class="s" x1="62" y1="36" x2="58" y2="64"/><line class="s" x1="40" y1="22" x2="62" y2="36"/>
-          <circle class="nd" cx="40" cy="22" r="3.6"/><circle class="nd" cx="62" cy="36" r="3.6"/><circle class="nd" cx="58" cy="64" r="3.6"/><circle class="nd" cx="32" cy="76" r="3.6"/><circle class="nd" cx="18" cy="50" r="3.6"/><circle class="nd" cx="40" cy="50" r="3.6"/>
-          <text class="t" x="40" y="95" text-anchor="middle">seed A</text>
-        </g>
-        <text class="t" x="84" y="54" text-anchor="middle" style="font-size:13px">≠</text>
-        <g>
-          <line class="e" x1="128" y1="22" x2="150" y2="36"/><line class="e" x1="150" y1="36" x2="146" y2="64"/><line class="e" x1="146" y1="64" x2="120" y2="76"/><line class="e" x1="120" y1="76" x2="106" y2="50"/><line class="e" x1="106" y1="50" x2="128" y2="22"/><line class="e" x1="128" y1="50" x2="128" y2="22"/><line class="e" x1="128" y1="50" x2="146" y2="64"/><line class="e" x1="128" y1="50" x2="106" y2="50"/>
-          <g class="sw base"><line class="s" x1="128" y1="50" x2="106" y2="50"/><line class="s" x1="106" y1="50" x2="120" y2="76"/><line class="s" x1="128" y1="22" x2="106" y2="50"/></g>
-          <g class="sw alt"><line class="s" x1="128" y1="50" x2="146" y2="64"/><line class="s" x1="146" y1="64" x2="120" y2="76"/><line class="s" x1="128" y1="50" x2="128" y2="22"/></g>
-          <circle class="nd" cx="128" cy="22" r="3.6"/><circle class="nd" cx="150" cy="36" r="3.6"/><circle class="nd" cx="146" cy="64" r="3.6"/><circle class="nd" cx="120" cy="76" r="3.6"/><circle class="nd" cx="106" cy="50" r="3.6"/><circle class="nd" cx="128" cy="50" r="3.6"/>
-          <text class="t" x="128" y="95" text-anchor="middle">seed B</text>
-        </g>
-      </svg>
-    </div>
+    <figure class="thumb img"><a href="assets/img/hd_concept.png" target="_blank" rel="noopener" aria-label="Open image"><img src="assets/img/hd_concept.png" alt="Concept figure: two models trained with different random seeds give nearly the same anomaly score, but highlight different sensor relations." loading="lazy"></a><figcaption><span class="en">Concept figure (not project data)</span><span class="ko">개념도 (과제 데이터 아님)</span></figcaption></figure>
     <div>
       <p class="it-t"><span class="en">Ship Engine Anomaly Detection — HD Hyundai Heavy Industries</span><span class="ko">선박 엔진 이상 탐지 — HD현대중공업 산학 연구과제</span></p>
       <p class="it-a"><span class="en">Industry–academia project (RISE Ulsan) · Dec. 2025 – Oct. 2026 · Student researcher</span><span class="ko">RISE 울산 지산학연 공동연구개발사업 · 2025.12 – 2026.10 · 학생연구자</span></p>
@@ -324,15 +312,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   <h2><span class="en">Publications</span><span class="ko">논문</span></h2>
 
   <div class="item">
-    <div class="thumb" aria-hidden="true">
-      <svg viewBox="0 0 168 105">
-        <rect class="soft" x="10" y="10" width="148" height="85" rx="4"/>
-        <path d="M10 46 C 40 40, 70 54, 100 46 S 140 40, 158 48 L 158 62 C 130 56, 110 68, 80 62 S 30 58, 10 64 Z" fill="#fff" stroke="#B6BDC8"/>
-        <circle class="por" cx="62" cy="55" r="3.2"/><circle class="por" cx="104" cy="52" r="2.4"/><circle class="por" cx="118" cy="57" r="1.8"/>
-        <rect class="box" x="54" y="47" width="16" height="16" rx="2"/><rect class="box" x="97" y="45" width="27" height="17" rx="2"/>
-        <text class="t" x="16" y="24">weld bead · porosity</text>
-      </svg>
-    </div>
+    <figure class="thumb img"><a href="assets/img/kiice_fig3.jpg" target="_blank" rel="noopener" aria-label="Open image"><img src="assets/img/kiice_fig3.jpg" alt="Weld radiograph before and after CLAHE (Fig. 3 of the paper)." loading="lazy"></a><figcaption><span class="en">Fig. 3 — before / after CLAHE</span><span class="ko">그림 3 — CLAHE 적용 전후</span></figcaption></figure>
     <div>
       <p class="it-t"><span class="en">Analysis of Limitations and Improvement Strategies for YOLOv5x-seg in Automatic Welding Defect Classification</span><span class="ko">용접 결함 자동 분류를 위한 YOLOv5x-seg 모델의 한계 분석 및 개선 전략</span></p>
       <p class="it-a"><span class="en">Se-ok Park, Joohwan Ku, <b>Dongjin Heo</b>, Daehan Ahn<sup>†</sup></span><span class="ko">박세옥, 구주환, <b>허동진</b>, 안대한<sup>†</sup></span></p>
@@ -343,20 +323,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
   </div>
 
   <div class="item">
-    <div class="thumb" aria-hidden="true">
-      <svg viewBox="0 0 168 105">
-        <rect class="bx" x="6" y="38" width="28" height="26" rx="4"/><text class="tb" x="20" y="54" text-anchor="middle">x</text>
-        <line class="e" x1="34" y1="51" x2="44" y2="51" style="stroke:#1B2A41"/>
-        <rect class="bx" x="44" y="38" width="30" height="26" rx="4"/><text class="t" x="59" y="54" text-anchor="middle">Enc</text>
-        <line class="e" x1="74" y1="51" x2="82" y2="51" style="stroke:#1B2A41"/>
-        <circle class="bx" cx="90" cy="51" r="8"/><text class="tb" x="90" y="54" text-anchor="middle" style="font-style:italic">z</text>
-        <path d="M96 45 C 104 30, 108 22, 116 22" fill="none" stroke="#1B2A41" stroke-width="1"/>
-        <rect class="bx" x="116" y="12" width="44" height="20" rx="4"/><text class="t" x="138" y="25" text-anchor="middle">Dec</text>
-        <path d="M96 57 C 104 72, 108 80, 116 80" fill="none" stroke="#1B2A41" stroke-width="1"/>
-        <rect class="bx" x="116" y="70" width="44" height="20" rx="4"/><text class="t" x="138" y="83" text-anchor="middle">Head → ŷ</text>
-        <path class="acc" d="M20 64 V 96 H 112 C 116 96, 118 92, 118 90"/>
-      </svg>
-    </div>
+    <figure class="thumb img"><a href="assets/img/iceic_fig1.png" target="_blank" rel="noopener" aria-label="Open image"><img src="assets/img/iceic_fig1.png" alt="Model architecture: LSTM encoder, latent z, LSTM decoder, and a feed-forward prediction head that reads concat(X[-1], z) (Fig. 1 of the paper)." loading="lazy"></a><figcaption><span class="en">Fig. 1 — model architecture</span><span class="ko">Fig. 1 — 모델 구조</span></figcaption></figure>
     <div>
       <p class="it-t">Enhancing LSTM-Autoencoder Time Series Forecasting with a Feed-Forward Prediction Head</p>
       <p class="it-a"><b>Dongjin Heo</b>, Jungmin Lee, Daehan Ahn<sup>†</sup></p>
