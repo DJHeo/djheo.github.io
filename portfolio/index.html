@@ -327,7 +327,8 @@ figure{margin:0}
 .ig-wrap{position:relative;margin:13mm 0 0}
 .ig-wrap .cover-graph{margin:0}
 .ig .ig-h{font-size:9.5px;fill:var(--muted);font-weight:600;letter-spacing:.14em}
-.ig .ig-edges line{stroke:var(--ink);stroke-opacity:.32;stroke-width:1.1}
+.ig .ig-edges line,.ig .ig-edges path{stroke:var(--ink);stroke-opacity:.32;stroke-width:1.1}
+.ig .ig-edges path{fill:none}
 .ig .hitc{fill:transparent}
 .ig .k-b .nd{fill:#fff;stroke:var(--ink);stroke-width:1.5}
 .ig .k-p .nd{fill:var(--ink)}
@@ -343,11 +344,11 @@ figure{margin:0}
 @media screen{
   .ig .ign{cursor:pointer;outline:none;transition:opacity .25s}
   .ig .ign .nd,.ig .ign rect,.ig .ign .dot{transition:fill .35s,stroke .35s}
-  .ig .ig-edges line{transition:stroke .35s,stroke-opacity .25s,stroke-width .25s}
+  .ig .ig-edges line,.ig .ig-edges path{transition:stroke .35s,stroke-opacity .25s,stroke-width .25s}
   .ig.hov .ign:not(.hn){opacity:.25}
-  .ig.hov .ig-edges line:not(.he){stroke-opacity:.07}
-  .ig .ig-edges line.he{stroke-opacity:.9;stroke-width:1.6}
-  .ig .ig-edges line.lit{stroke:var(--accent);stroke-opacity:.85;stroke-width:1.6}
+  .ig.hov .ig-edges line:not(.he),.ig.hov .ig-edges path:not(.he){stroke-opacity:.07}
+  .ig .ig-edges line.he,.ig .ig-edges path.he{stroke-opacity:.9;stroke-width:1.6}
+  .ig .ig-edges line.lit,.ig .ig-edges path.lit{stroke:var(--accent);stroke-opacity:.85;stroke-width:1.6}
   .ig .ign.lit .nd,.ig .ign.src .nd{fill:var(--accent);stroke:var(--accent)}
   .ig .ign.lit rect,.ig .ign.src rect{fill:var(--accent)}
   .ig .ign.lit .dot,.ig .ign.src .dot{fill:#fff}
@@ -390,6 +391,7 @@ figure{margin:0}
 <line data-a="gat" data-b="topo" x1="140" y1="188.0" x2="372" y2="205.9"/>
 <line data-a="gdn" data-b="fus" x1="262" y1="89.4" x2="372" y2="44.6"/>
 <line data-a="gdn" data-b="topo" x1="262" y1="89.4" x2="372" y2="205.9"/>
+<path data-a="gdn" data-b="mst" d="M262 89.4 C 318 140, 318 229, 262 279.8"/>
 <line data-a="gdn" data-b="hd" x1="262" y1="89.4" x2="470" y2="188.0"/>
 <line data-a="mtad" data-b="hd" x1="262" y1="154.4" x2="470" y2="188.0"/>
 <line data-a="mst" data-b="hd" x1="262" y1="279.8" x2="470" y2="188.0"/>
@@ -794,6 +796,7 @@ figure{margin:0}
       <path class="ed" data-from="GAT" data-to="MST-GAT" d="M250 97 V381" marker-end="url(#ah4)"/>
       <path class="ed" data-from="GAT" data-to="TopoGDN" d="M256 97 C 300 225, 400 375, 425 442" marker-end="url(#ah4)"/>
       <path class="ed" data-from="GDN" data-to="TopoGDN" d="M401 277 C 405 340, 425 390, 429 441" marker-end="url(#ah4)"/>
+      <path class="ed" data-from="GDN" data-to="MST-GAT" d="M396 277 C 370 315, 300 372, 258.5 386.9" marker-end="url(#ah4)"/>
       <path class="ed" data-from="GDN" data-to="FuSAGNet" d="M405 275 C 440 325, 500 340, 536 332" marker-end="url(#ah4)"/>
       <g class="pn" data-id="GraphSAGE"><circle class="hitc" cx="70" cy="30" r="13"/><circle class="o" cx="70" cy="30" r="6"/><text class="tt" x="84" y="29">GraphSAGE</text><text class="sb" x="84" y="43">NeurIPS 2017 · 2025.10</text></g>
       <g class="pn" data-id="GAT"><circle class="hitc" cx="250" cy="90" r="13"/><circle class="o" cx="250" cy="90" r="6"/><text class="tt" x="236" y="89" text-anchor="end">GAT</text><text class="sb" x="236" y="103" text-anchor="end">ICLR 2018 · 2026.04</text></g>
@@ -944,7 +947,7 @@ figure{margin:0}
     };
     var VW=680, VH=352, nodes={};
     [].forEach.call(ig.querySelectorAll('.ign'),function(g){ nodes[g.getAttribute('data-id')]={el:g,x:+g.getAttribute('data-x'),y:+g.getAttribute('data-y')}; });
-    var edges=[].slice.call(ig.querySelectorAll('.ig-edges line')).map(function(l){return {el:l,a:l.getAttribute('data-a'),b:l.getAttribute('data-b')};});
+    var edges=[].slice.call(ig.querySelectorAll('.ig-edges line,.ig-edges path')).map(function(l){return {el:l,a:l.getAttribute('data-a'),b:l.getAttribute('data-b')};});
     var outE={}, inE={}, k0; for(k0 in nodes){outE[k0]=[];inE[k0]=[];}
     edges.forEach(function(e,k){outE[e.a].push(k);inE[e.b].push(k);});
 
@@ -995,8 +998,10 @@ figure{margin:0}
           if(k<0){alive=true;return;}
           if(k>=1){ p.done=true; p.c.parentNode&&p.c.parentNode.removeChild(p.c);
             var nd=nodes[p.s[1]].el, ed=edges[p.s[2]].el; nd.classList.add('lit'); ed.classList.add('lit'); lit.push(nd,ed); return; }
-          alive=true; var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, a=nodes[p.s[0]], b=nodes[p.s[1]];
-          p.c.style.opacity='1'; p.c.setAttribute('cx',(a.x+(b.x-a.x)*e).toFixed(1)); p.c.setAttribute('cy',(a.y+(b.y-a.y)*e).toFixed(1));
+          alive=true; var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, a=nodes[p.s[0]], b=nodes[p.s[1]], pe=edges[p.s[2]].el;
+          p.c.style.opacity='1';
+          if(pe.tagName.toLowerCase()==='path'){ var pt=pe.getPointAtLength(e*pe.getTotalLength()); p.c.setAttribute('cx',pt.x.toFixed(1)); p.c.setAttribute('cy',pt.y.toFixed(1)); }
+          else { p.c.setAttribute('cx',(a.x+(b.x-a.x)*e).toFixed(1)); p.c.setAttribute('cy',(a.y+(b.y-a.y)*e).toFixed(1)); }
         });
         if(alive) requestAnimationFrame(frame);
         else setTimeout(function(){ lit.forEach(function(x){x.classList.remove('lit','src');}); setTimeout(function(){playing=false;},400); },1500);
